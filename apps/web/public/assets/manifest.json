@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "basePath": "/assets",
+  "characters": {
+    "MEDIC": {
+      "portrait": "characters/medic/nurse_avatar.jpg",
+      "icon": "characters/medic/nurse_avatar.jpg",
+      "states": {
+        "idle": "characters/medic/nurse_avatar.jpg",
+        "drawingPowerups": "characters/medic/nurse_drawing_powerups.jpg",
+        "aiming": "characters/medic/aiming.jpg",
+        "relieved": "characters/medic/relieved.jpg",
+        "hit": "characters/medic/hit.jpg",
+        "eliminated": "characters/medic/eliminated.jpg",
+        "deathWishReveal": "characters/medic/death_wish.jpg"
+      }
+    },
+    "GUNSMITH": {
+      "portrait": "characters/gunsmith/gunsmith_avatar.jpg",
+      "icon": "characters/gunsmith/gunsmith_avatar.jpg",
+      "states": {
+        "idle": "characters/gunsmith/gunsmith_avatar.jpg",
+        "drawingPowerups": "characters/gunsmith/gunsmith_drawing_powerups.jpg",
+        "aiming": "characters/gunsmith/aiming.jpg",
+        "relieved": "characters/gunsmith/relieved.jpg",
+        "hit": "characters/gunsmith/hit.jpg",
+        "eliminated": "characters/gunsmith/eliminated.jpg",
+        "deathWishReveal": "characters/gunsmith/death_wish.jpg"
+      }
+    },
+    "DAREDEVIL": {
+      "portrait": "characters/daredevil/daredevil_avatar.jpg",
+      "icon": "characters/daredevil/daredevil_avatar.jpg",
+      "states": {
+        "idle": "characters/daredevil/daredevil_avatar.jpg",
+        "drawingPowerups": "characters/daredevil/daredevil_drawing_powerups.jpg",
+        "aiming": "characters/daredevil/aiming.jpg",
+        "relieved": "characters/daredevil/relieved.jpg",
+        "hit": "characters/daredevil/hit.jpg",
+        "eliminated": "characters/daredevil/eliminated.jpg",
+        "deathWishReveal": "characters/daredevil/death_wish.jpg"
+      }
+    },
+    "GAMBLER": {
+      "portrait": "characters/gambler/gambler_avatar.jpg",
+      "icon": "characters/gambler/gambler_avatar.jpg",
+      "states": {
+        "idle": "characters/gambler/gambler_avatar.jpg",
+        "drawingPowerups": "characters/gambler/gambler_drawing_powerups.jpg",
+        "aiming": "characters/gambler/aiming.jpg",
+        "relieved": "characters/gambler/relieved.jpg",
+        "hit": "characters/gambler/hit.jpg",
+        "eliminated": "characters/gambler/eliminated.jpg",
+        "deathWishReveal": "characters/gambler/death_wish.jpg"
+      }
+    }
+  },
+  "revolver": {
+    "sideView": "revolver/revolver.png",
+    "cylinder": "revolver/cylinder.png",
+    "bullet": "revolver/bullet.png",
+    "muzzleFlash": "revolver/muzzle_flash.png",
+    "smoke": "revolver/smoke.png"
+  },
+  "table": {
+    "background": "table/background.jpg",
+    "surface": "table/table_surface.png"
+  },
+  "powerUps": {
+    "HEALTH_PACK": "powerups/health_pack.jpg",
+    "ADD_BULLET": "powerups/add_bullet.jpg",
+    "DEATH_WISH": "powerups/death_wish.jpg",
+    "LUCKY_DRAW": "powerups/lucky_draw.jpg",
+    "HIDDEN": "powerups/hidden_card.jpg"
+  },
+  "ui": {
+    "hpFull": "ui/hp_full.png",
+    "hpEmpty": "ui/hp_empty.png",
+    "logo": "ui/logo.png",
+    "deathWishAura": "ui/death_wish_aura.png",
+    "deathWishBlast": "ui/death_wish_blast.png"
+  },
+  "audio": {
+    "sfx": {
+      "spin": "audio/sfx/revolver_spin.mp3",
+      "click": "audio/sfx/gun_click.mp3",
+      "bang": "audio/sfx/gun_shot.mp3",
+      "loadBullet": "audio/sfx/add_bullet.mp3",
+      "heal": "audio/sfx/heal.mp3",
+      "deathWishActivate": "audio/sfx/death_wish_activate.mp3",
+      "deathWishTrigger": "audio/sfx/death_wish_trigger.mp3",
+      "luckyDraw": "audio/sfx/lucky_draw.mp3",
+      "cardFlip": "audio/sfx/card_flip.mp3",
+      "yourTurn": "audio/sfx/your_turn.mp3",
+      "timerTick": "audio/sfx/timer_tick.mp3",
+      "eliminated": "audio/sfx/eliminated.mp3"
+    },
+    "music": {
+      "menu": "audio/music/menu_loop.mp3",
+      "game": "audio/music/game_tension.mp3",
+      "victory": "audio/music/victory.mp3",
+      "defeat": "audio/music/defeat.mp3"
+    }
+  }
+}
