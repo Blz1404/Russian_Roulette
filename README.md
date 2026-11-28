@@ -1,5 +1,7 @@
 # Russian Roulette Online
 
+**Play Live:** https://russianroulette-nu.vercel.app
+
 A character-based, turn-based Russian Roulette game for 2–4 players, with power-ups. The full design is in the tech plan.
 
 ## Project layout
