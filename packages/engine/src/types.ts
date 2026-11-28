@@ -122,6 +122,7 @@ export type GameEventBody =
   | { type: 'BANG'; playerId: string; deathWish: boolean }
   | { type: 'DEATH_WISH_TRIGGERED'; playerId: string }
   | { type: 'DEATH_WISH_BACKFIRED'; playerId: string }
+  | { type: 'DEATH_WISH_VOIDED'; playerId: string }
   | { type: 'DAMAGE'; playerId: string; amount: number; hp: number; source: DamageSource; sourcePlayerId: string }
   | { type: 'GUN_RESET'; liveBullets: number }
   | { type: 'SHOT_SKIPPED'; playerId: string }

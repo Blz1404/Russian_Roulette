@@ -416,7 +416,19 @@ function handlePullTrigger(ctx: Ctx, playerId: string): GameError | null {
 
   markEliminations(ctx);
   if (checkGameOver(ctx)) return null;
-  finishTurn(ctx);
+
+  // A live shot immediately ends the round: players behind the shooter whose shot was skipped
+  // have their armed Death Wish voided (card consumed, 0 HP penalty). Earlier players who
+  // already pulled CLICK and missed still take the round-end backfire in endRound().
+  for (const skippedId of s.turnQueue.slice(1)) {
+    const pl = findPlayer(s, skippedId);
+    if (pl && pl.alive && pl.deathWishActive) {
+      pl.deathWishActive = false;
+      ctx.ev.push({ type: 'DEATH_WISH_VOIDED', playerId: pl.id, visibleTo: pl.id });
+    }
+  }
+  s.turnQueue = [];
+  endRound(ctx);
   return null;
 }
 

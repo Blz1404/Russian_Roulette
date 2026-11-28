@@ -50,7 +50,7 @@ export const POWER_UPS: Readonly<Record<PowerUpId, PowerUpDef>> = {
     name: 'Death Wish',
     description:
       'Hidden. If you are shot this round you take 0 damage and every other survivor loses 1 HP (2 HP for Daredevil). ' +
-      'If you are NOT shot, you lose 2 HP at the end of the round.',
+      'If you pull a blank, you lose 2 HP at round end. Voided (no penalty) if an earlier player gets shot first.',
   },
   LUCKY_DRAW: {
     id: 'LUCKY_DRAW',

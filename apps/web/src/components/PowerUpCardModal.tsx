@@ -67,8 +67,8 @@ export function PowerUpCardModal({
     }
     if (pu === 'DEATH_WISH') {
       return character === 'DAREDEVIL'
-        ? 'Secretly arm for 1 round. If shot: 0 dmg & deal 2 HP to ALL others. If safe: −2 HP.'
-        : 'Secretly arm for 1 round. If shot: 0 dmg & deal 1 HP to all others. If safe: −2 HP.';
+        ? 'Secretly arm: if shot, deal 2 HP to all others! −2 HP if you pull blank; voided if someone earlier is shot.'
+        : 'Secretly arm: if shot, deal 1 HP to all others! −2 HP if you pull blank; voided if someone earlier is shot.';
     }
     return '1-time Gambler card. Deals 1 guaranteed damage to a random surviving enemy.';
   };

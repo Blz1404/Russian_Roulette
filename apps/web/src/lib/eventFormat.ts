@@ -48,6 +48,8 @@ export function formatEvent(event: GameEvent, players: PlayerView[], id: number)
       };
     case 'DEATH_WISH_BACKFIRED':
       return { id, text: `${nameOf(event.playerId)}'s Death Wish backfired (−2 HP)!`, tone: 'danger' };
+    case 'DEATH_WISH_VOIDED':
+      return { id, text: `Your Death Wish was voided (earlier player got shot — no penalty).`, tone: 'special' };
     case 'DAMAGE':
       if (event.source === 'DEATH_WISH_BLAST') {
         return { id, text: `${nameOf(event.playerId)} took ${event.amount} blast damage (${event.hp} HP left).`, tone: 'danger' };

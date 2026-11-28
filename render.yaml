@@ -3,7 +3,7 @@ services:
     name: russian-roulette-server
     runtime: node
     plan: free
-    buildCommand: npm install
+    buildCommand: npm install --include=dev
     startCommand: npm -w @rr/server run start
     healthCheckPath: /health
     envVars:

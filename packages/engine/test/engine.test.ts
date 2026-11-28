@@ -208,26 +208,24 @@ describe('shooting', () => {
     expect(types(pull(s, [2]).events)).toContain('BANG');
   });
 
-  it('play continues for the remaining players after a bang', () => {
+  it('a bang immediately ends the round and starts the next round at 1/6', () => {
     const s = skipAll(startGame(['MEDIC', 'GAMBLER', 'GUNSMITH']));
-    const { state } = pull(s, [BANG]);
-    expect(state).toMatchObject({ phase: 'SHOOTING', activePlayerId: 'p1', liveBullets: 1 });
+    const r = pull(s, [BANG]);
+    expect(r.events).toContainEqual({ type: 'ROUND_ENDED', round: 1 });
+    expect(r.state).toMatchObject({ round: 2, phase: 'POWERUP', activePlayerId: 'p1', liveBullets: 1 });
   });
 });
 
 describe('Death Wish', () => {
-  it('when shot: user takes 0 damage, every other survivor loses 1, and no penalty at round end', () => {
+  it('when shot: user takes 0 damage, every other survivor loses 1, and round ends immediately', () => {
     let s = startGame(['GAMBLER', 'MEDIC', 'GUNSMITH']);
     s = use(s, 'DEATH_WISH').state;
     s = skipAll(s);
     const r = pull(s, [BANG]);
-    expect(types(r.events)).toEqual(expect.arrayContaining(['BANG', 'DEATH_WISH_TRIGGERED']));
+    expect(types(r.events)).toEqual(expect.arrayContaining(['BANG', 'DEATH_WISH_TRIGGERED', 'ROUND_ENDED']));
+    expect(types(r.events)).not.toContain('DEATH_WISH_BACKFIRED');
     expect(r.state.players.map((p) => p.hp)).toEqual([3, 2, 2]);
-    s = pull(r.state, [CLICK]).state;
-    const end = pull(s, [CLICK]);
-    expect(types(end.events)).not.toContain('DEATH_WISH_BACKFIRED');
-    expect(player(end.state, 'p0').hp).toBe(3);
-    expect(end.state.round).toBe(2);
+    expect(r.state.round).toBe(2);
   });
 
   it('when NOT shot: user loses 2 HP at the end of the round', () => {
@@ -240,32 +238,41 @@ describe('Death Wish', () => {
     expect(player(end.state, 'p0')).toMatchObject({ hp: 1, deathWishActive: false });
   });
 
-  it('stacked: B takes the blast from A AND still pays the -2 penalty', () => {
+  it('voids later player B Death Wish when earlier player A gets shot (card spent, no -2 penalty)', () => {
     let s = startGame(['GAMBLER', 'DAREDEVIL', 'MEDIC']);
     s = use(s, 'DEATH_WISH').state; // p0
     s = use(s, 'DEATH_WISH').state; // p1
     s = skipAll(s); // p2
-    s = pull(s, [BANG]).state; // p0 shot with DW -> p1, p2 lose 1
-    expect(s.players.map((p) => p.hp)).toEqual([3, 2, 2]);
-    s = pull(s, [CLICK]).state; // p1
-    const end = pull(s, [CLICK]); // p2 -> round end: p1 pays 2 -> 0
-    expect(end.events).toContainEqual({ type: 'DEATH_WISH_BACKFIRED', playerId: 'p1' });
-    expect(player(end.state, 'p1')).toMatchObject({ hp: 0, alive: false, eliminatedRound: 1 });
-    expect(player(end.state, 'p0').hp).toBe(3);
-    // Round 2 rotates from seat 0 -> seat 1 is dead -> seat 2
-    expect(end.state).toMatchObject({ round: 2, activePlayerId: 'p2', roundOrder: ['p2', 'p0'] });
+    const r = pull(s, [BANG]); // p0 shot with DW -> p1, p2 lose 1; round ends & p1 skipped -> voided
+    expect(r.events).toContainEqual({ type: 'DEATH_WISH_VOIDED', playerId: 'p1', visibleTo: 'p1' });
+    expect(types(r.events)).not.toContain('DEATH_WISH_BACKFIRED');
+    expect(r.state.players.map((p) => p.hp)).toEqual([3, 2, 2]);
+    expect(player(r.state, 'p1').inventory).not.toContain('DEATH_WISH'); // card consumed
+    expect(r.state).toMatchObject({ round: 2, activePlayerId: 'p1', roundOrder: ['p1', 'p2', 'p0'] });
+  });
+
+  it('strict rule: earlier player A who already pulled CLICK still pays -2 even if later player B gets BANG', () => {
+    let s = startGame(['GAMBLER', 'MEDIC', 'GUNSMITH']);
+    s = use(s, 'DEATH_WISH').state; // p0 arms DW
+    s = skipAll(s);
+    s = pull(s, [CLICK]).state; // p0 pulls CLICK (whiffed!)
+    const r = pull(s, [BANG]); // p1 gets BANG -> round ends, p0 already shot and missed -> p0 takes -2
+    expect(r.events).toContainEqual({ type: 'DEATH_WISH_BACKFIRED', playerId: 'p0' });
+    expect(player(r.state, 'p0').hp).toBe(1);
+    expect(player(r.state, 'p1').hp).toBe(2);
+    expect(r.state.round).toBe(2);
   });
 });
 
 describe('eliminations & game end', () => {
-  it('a player killed mid-round is out immediately and skips their shot', () => {
+  it('a player killed mid-round is out immediately and the round ends on the bang', () => {
     let s = startGame(['GAMBLER', 'MEDIC', 'GUNSMITH']);
     s = use(s, 'DEATH_WISH').state;
     s = skipAll(s);
     s = arrange(s, (x) => (player(x, 'p1').hp = 1));
     const r = pull(s, [BANG]);
     expect(r.events).toContainEqual({ type: 'PLAYER_ELIMINATED', playerId: 'p1', round: 1 });
-    expect(r.state.activePlayerId).toBe('p2');
+    expect(r.state).toMatchObject({ round: 2, phase: 'POWERUP', activePlayerId: 'p2', roundOrder: ['p2', 'p0'] });
   });
 
   it('the game ends immediately when one player remains (Death Wish wipe)', () => {
@@ -302,8 +309,7 @@ describe('eliminations & game end', () => {
     let s = skipAll(startGame(['MEDIC', 'GUNSMITH', 'GAMBLER']));
     s = pull(s, [CLICK]).state; // p0
     s = arrange(s, (x) => (player(x, 'p1').hp = 1));
-    s = pull(s, [BANG]).state; // p1 dies
-    const r = pull(s, [CLICK]); // p2 -> round 2
+    const r = pull(s, [BANG]); // p1 dies -> round 1 ends immediately -> round 2 rotates to p2
     expect(r.state).toMatchObject({ round: 2, roundStarterSeat: 2, roundOrder: ['p2', 'p0'], activePlayerId: 'p2' });
 
     // Normal rotation without eliminations
