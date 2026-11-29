@@ -69,13 +69,15 @@ class MusicPlayer {
   private playCurrent(): void {
     const el = this.ensureAudio();
     const track = MUSIC_TRACKS[this.index]!;
-    const src = `/assets/audio/music/${encodeURIComponent(track.file)}`;
-    if (!el.src.endsWith(src)) {
-      el.src = src;
+    const oggSrc = `/assets/audio/music/${encodeURIComponent(track.file)}`;
+    const mp3Src = oggSrc.replace(/\.ogg$/i, '.mp3');
+    const canOgg = Boolean(el.canPlayType('audio/ogg; codecs="vorbis"'));
+    const targetSrc = canOgg ? oggSrc : mp3Src;
+    if (!el.src.endsWith(targetSrc)) {
+      el.src = targetSrc;
     }
     this.started = true;
     void el.play().catch(() => {
-      // Browser blocked autoplay or file missing
       this.started = false;
     });
     this.notify();

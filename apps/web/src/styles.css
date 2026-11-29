@@ -1520,3 +1520,282 @@ button:disabled {
   border: 2px solid var(--brass);
   box-shadow: 0 12px 42px rgba(245, 158, 11, 0.32);
 }
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Mobile & Small-Screen Polish (< 680px)
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 680px) {
+  html,
+  body,
+  #root {
+    /* Fixes iOS Safari zoomed/blurry fixed-background bug */
+    background-attachment: scroll;
+  }
+
+  .app-shell {
+    padding: 10px 10px calc(22px + env(safe-area-inset-bottom, 0px));
+    gap: 12px;
+  }
+
+  .topbar {
+    padding: 10px 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-size: 0.9rem;
+    gap: 7px;
+  }
+
+  .topbar-right {
+    gap: 6px;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .pill {
+    font-size: 0.74rem;
+    padding: 5px 10px;
+  }
+
+  .panel {
+    padding: 16px 14px;
+    border-radius: 14px;
+  }
+
+  /* Prevent iOS Safari auto-zoom when tapping text inputs (requires >= 16px) */
+  .text-input {
+    font-size: 16px;
+  }
+
+  .phase-banner {
+    padding: 9px 12px;
+    font-size: 0.82rem;
+  }
+
+  /* Compact 2x2 player grid so all 4 seats + revolver fit on one phone screen */
+  .seats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .seat-card-comic {
+    padding: 7px;
+    gap: 6px;
+    border-radius: 11px;
+  }
+
+  .seat-portrait-banner {
+    border-radius: 7px;
+  }
+
+  .pose-pill {
+    top: 4px;
+    right: 4px;
+    font-size: 0.56rem;
+    padding: 2px 6px;
+  }
+
+  .seat-name {
+    font-size: 0.82rem;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .seat-role {
+    font-size: 0.68rem;
+  }
+
+  .hp-row {
+    gap: 3px;
+  }
+
+  .hp-pip {
+    width: 11px;
+    height: 11px;
+  }
+
+  .mini-badge {
+    font-size: 0.6rem;
+    padding: 2px 5px;
+  }
+
+  .seat-popup {
+    font-size: 0.78rem;
+    padding: 3px 9px;
+  }
+
+  /* Compact Revolver stage so Action Dock stays above the fold */
+  .revolver-stage {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+
+  .cylinder-svg {
+    width: 114px;
+    height: 114px;
+  }
+
+  .odds-readout {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    text-align: center;
+  }
+
+  .odds-big {
+    font-size: 1.3rem;
+  }
+
+  .callout {
+    font-size: 0.95rem;
+    padding: 5px 10px;
+    text-align: center;
+  }
+
+  /* Thumb-friendly Action Dock */
+  .dock {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .dock-header {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .mini-deck-trigger {
+    min-width: 100%;
+    padding: 10px 12px;
+    gap: 12px;
+  }
+
+  .dock-turn-btns {
+    width: 100%;
+  }
+
+  .dock-turn-btns .btn {
+    flex: 1;
+    padding: 12px 10px;
+    font-size: 0.88rem;
+  }
+
+  /* Character Select: showcase full 16:9 framed art cleanly on phones */
+  .char-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .char-img-wrap {
+    aspect-ratio: 16 / 10;
+  }
+
+  .char-body {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .char-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .char-title-row h3 {
+    font-size: 0.92rem;
+  }
+
+  .char-desc {
+    font-size: 0.75rem;
+  }
+
+  .kit-chip {
+    font-size: 0.66rem;
+    padding: 3px 6px;
+  }
+
+  /* Power-Up Card Modal: clean 2-column touch layout without tilt clipping */
+  .modal-backdrop {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .card-hand-modal {
+    padding: 16px 12px calc(16px + env(safe-area-inset-bottom, 0px));
+    max-height: 90vh;
+    border-radius: 18px 18px 14px 14px;
+    gap: 14px;
+  }
+
+  .card-hand-portrait {
+    width: 48px;
+    height: 48px;
+  }
+
+  .playing-cards-fan {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 4px 0;
+  }
+
+  .playing-card {
+    width: 100%;
+    min-height: 246px;
+    padding: 8px;
+    gap: 6px;
+    border-radius: 12px;
+    transform: none !important;
+  }
+
+  .playing-card.selected {
+    transform: translateY(-4px) !important;
+  }
+
+  .playing-card-title {
+    font-size: 0.84rem;
+  }
+
+  .playing-card-desc {
+    font-size: 0.68rem;
+    line-height: 1.3;
+  }
+
+  .card-state-pill {
+    font-size: 0.66rem;
+    padding: 4px 6px;
+  }
+
+  .card-hand-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .card-hand-actions > div:last-child {
+    width: 100%;
+    display: flex;
+  }
+
+  .card-hand-actions .btn {
+    flex: 1;
+    padding: 11px 10px;
+    font-size: 0.85rem;
+  }
+
+  /* Match Feed compact height below the table on mobile */
+  .feed {
+    max-height: 220px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 390px) {
+  .char-grid {
+    grid-template-columns: 1fr;
+  }
+}
