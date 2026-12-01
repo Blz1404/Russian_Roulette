@@ -2030,3 +2030,100 @@ button:disabled {
     padding: 4px 9px;
   }
 }
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Version Badge & Update News / Patch Notes
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.version-badge {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.14);
+  color: #fde68a;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+}
+
+.version-badge:hover {
+  background: rgba(245, 158, 11, 0.26);
+  border-color: var(--brass);
+  transform: translateY(-1px);
+}
+
+.menu-news-card {
+  margin-top: 26px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(15, 13, 20, 0.72);
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.menu-news-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.news-modal-card {
+  max-width: 580px;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.news-modal-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 4px;
+}
+
+.patch-block {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.patch-block.latest {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.09) 0%, var(--surface-2) 100%);
+}
+
+.patch-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.patch-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.patch-list.compact {
+  font-size: 0.8rem;
+  gap: 4px;
+}
+
+.patch-list li::marker {
+  color: var(--brass);
+}

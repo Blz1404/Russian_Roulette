@@ -20,6 +20,8 @@ import { GameTable } from './components/GameTable';
 import { LeaderboardView } from './components/LeaderboardView';
 import { OnlinePanel } from './components/OnlineGame';
 import { ProfileView } from './components/ProfileView';
+import { UpdateNewsModal } from './components/UpdateNewsModal';
+import { GAME_VERSION, PATCH_NOTES } from './lib/changelog';
 import { formatEvent, type LogEntry } from './lib/eventFormat';
 import { music } from './lib/music';
 import { useReactionDirector } from './lib/reactions';
@@ -52,6 +54,7 @@ export function App() {
   const [userLabel, setUserLabel] = useState<string | null>(null);
   const [isGuest, setIsGuest] = useState(false);
   const [authModal, setAuthModal] = useState<'NONE' | 'AUTH' | 'UPGRADE'>('NONE');
+  const [newsOpen, setNewsOpen] = useState(false);
 
   // Screen & Game state
   const [screen, setScreen] = useState<ActiveScreen>('MENU');
@@ -306,7 +309,15 @@ export function App() {
       <header className="topbar">
         <div className="brand font-display">
           <span className="brand-dot" />
-          RUSSIAN ROULETTE ONLINE
+          <span>RUSSIAN ROULETTE ONLINE</span>
+          <button
+            type="button"
+            className="version-badge"
+            title="View Update News & Patch Notes"
+            onClick={() => setNewsOpen(true)}
+          >
+            {GAME_VERSION}
+          </button>
         </div>
         <div className="topbar-right">
           {isSupabaseConfigured && (
@@ -394,6 +405,8 @@ export function App() {
           onClose={() => setAuthModal('NONE')}
         />
       )}
+
+      {newsOpen && <UpdateNewsModal onClose={() => setNewsOpen(false)} />}
 
       {/* Profile & Stats */}
       {screen === 'PROFILE' && userId && (
@@ -506,6 +519,31 @@ export function App() {
           >
             Start Match
           </button>
+
+          {/* Inline Update News banner in Main Menu */}
+          {PATCH_NOTES[0] && (
+            <div className="menu-news-card">
+              <div className="menu-news-header">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <span className="mini-badge brass">NEW · {PATCH_NOTES[0].version}</span>
+                  <strong style={{ fontSize: '0.9rem' }}>{PATCH_NOTES[0].title}</strong>
+                </div>
+                <button
+                  type="button"
+                  className="pill pill-btn"
+                  style={{ fontSize: '0.74rem', padding: '4px 10px' }}
+                  onClick={() => setNewsOpen(true)}
+                >
+                  All Patch Notes →
+                </button>
+              </div>
+              <ul className="patch-list compact">
+                {PATCH_NOTES[0].highlights.map((line, i) => (
+                  <li key={i}>{line}</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       )}
 
