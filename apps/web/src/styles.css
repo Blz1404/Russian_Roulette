@@ -1799,3 +1799,234 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Active Turn Spotlight & Rising Tension Emphasis
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.phase-banner.your-turn-banner {
+  background: linear-gradient(90deg, rgba(225, 29, 72, 0.28), rgba(245, 158, 11, 0.24));
+  border-color: var(--brass);
+  box-shadow: 0 0 26px rgba(245, 158, 11, 0.22);
+}
+
+.turn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.turn-chip.mine {
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, #f59e0b, #e11d48);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
+  animation: turnBadgePulse 1.4s ease-in-out infinite;
+}
+
+.turn-chip.other {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: var(--text);
+}
+
+.turn-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brass);
+  box-shadow: 0 0 10px var(--brass);
+  animation: turnDotBlink 1.1s ease-in-out infinite;
+}
+
+@keyframes turnDotBlink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes turnBadgePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 26px rgba(225, 29, 72, 0.65);
+  }
+}
+
+/* Dim waiting players slightly so the active turn-taker pops */
+.seats-grid.has-active-turn .seat-card-comic.inactive-turn:not(.dead) {
+  opacity: 0.72;
+  transform: scale(0.985);
+}
+
+.seat-card-comic.active {
+  opacity: 1;
+  transform: translateY(-5px) scale(1.02);
+  border-width: 2px;
+  border-color: var(--brass);
+  background: linear-gradient(180deg, rgba(44, 34, 24, 0.92) 0%, rgba(21, 19, 27, 0.96) 100%);
+  box-shadow:
+    0 0 0 3px rgba(245, 158, 11, 0.28),
+    0 14px 34px rgba(0, 0, 0, 0.65),
+    0 0 34px rgba(245, 158, 11, 0.34);
+  z-index: 6;
+  animation: activeSeatGlow 1.8s ease-in-out infinite;
+}
+
+.seat-card-comic.active.active-self {
+  border-color: #fbbf24;
+  background: linear-gradient(180deg, rgba(58, 24, 36, 0.94) 0%, rgba(21, 19, 27, 0.96) 100%);
+  animation: activeSelfSeatGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes activeSeatGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px rgba(245, 158, 11, 0.3),
+      0 14px 34px rgba(0, 0, 0, 0.65),
+      0 0 26px rgba(245, 158, 11, 0.28);
+  }
+  50% {
+    box-shadow:
+      0 0 0 4px rgba(245, 158, 11, 0.55),
+      0 16px 38px rgba(0, 0, 0, 0.7),
+      0 0 42px rgba(245, 158, 11, 0.48);
+  }
+}
+
+@keyframes activeSelfSeatGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px rgba(251, 191, 36, 0.45),
+      0 14px 34px rgba(0, 0, 0, 0.68),
+      0 0 30px rgba(225, 29, 72, 0.38);
+  }
+  50% {
+    box-shadow:
+      0 0 0 4px rgba(251, 191, 36, 0.75),
+      0 16px 40px rgba(0, 0, 0, 0.75),
+      0 0 46px rgba(225, 29, 72, 0.62);
+  }
+}
+
+.seat-turn-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.seat-turn-ribbon.opponent {
+  background: linear-gradient(90deg, #f59e0b, #d97706);
+  color: #0b0a0e;
+}
+
+.seat-turn-ribbon.self {
+  background: linear-gradient(90deg, #f59e0b, #e11d48);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(225, 29, 72, 0.45);
+}
+
+/* Center Revolver Stage Actor Spotlight */
+.revolver-stage.viewer-turn-stage {
+  border-color: rgba(245, 158, 11, 0.6);
+  box-shadow: inset 0 0 36px rgba(245, 158, 11, 0.1);
+}
+
+.stage-turn-spotlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 9px;
+  border-radius: 999px;
+  background: rgba(15, 13, 20, 0.85);
+  border: 1px solid var(--border);
+  max-width: 100%;
+}
+
+.stage-turn-spotlight.mine {
+  border-color: var(--brass);
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(225, 29, 72, 0.18));
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.22);
+}
+
+.stage-turn-spotlight.other {
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.stage-turn-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1.5px solid var(--brass);
+  flex-shrink: 0;
+}
+
+.stage-turn-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.stage-turn-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--brass);
+}
+
+.stage-turn-prompt {
+  font-size: 0.8rem;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Action Dock glow when it's your turn */
+.dock.your-turn-dock {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22), 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 680px) {
+  .seat-turn-ribbon {
+    font-size: 0.6rem;
+    padding: 3px 6px;
+  }
+
+  .stage-turn-prompt {
+    font-size: 0.72rem;
+    white-space: normal;
+  }
+
+  .turn-chip {
+    font-size: 0.72rem;
+    padding: 4px 9px;
+  }
+}

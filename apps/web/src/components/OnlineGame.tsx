@@ -71,6 +71,12 @@ export function OnlinePanel({ defaultName, onExit }: OnlinePanelProps) {
         sfx.deathWishTrigger();
       } else if (ev.type === 'PLAYER_ELIMINATED') {
         window.setTimeout(() => sfx.eliminated(), 220);
+      } else if (ev.type === 'TENSION_BULLET_ADDED') {
+        window.setTimeout(() => sfx.loadBullet(), 180);
+        setCallout({
+          text: `☠ RISING TENSION · +1 BULLET (${ev.liveBullets}/6)`,
+          tone: 'danger',
+        });
       } else if (ev.type === 'TURN_STARTED' && ev.playerId === myPlayerIdRef.current) {
         sfx.yourTurn();
       }

@@ -79,23 +79,55 @@ export function GameTable({
   const isPowerUpTurn = Boolean(isHumanTurn && view.phase === 'POWERUP' && !spinning);
 
   const phaseTitle = view.phase === 'POWERUP' ? 'PHASE 1 · POWER-UP PHASE' : 'PHASE 2 · SHOOTING PHASE';
+  const risingTensionActive =
+    view.ruleset.risingTensionStartRound !== null &&
+    view.round >= view.ruleset.risingTensionStartRound;
+
+  const turnActor = activePlayer
+    ? {
+        name: activePlayer.name,
+        avatarUrl: activePlayer.character ? CHARACTER_AVATAR[activePlayer.character] : null,
+        isViewer: isHumanTurn,
+        prompt: isHumanTurn
+          ? view.phase === 'POWERUP'
+            ? 'Choose a Power-Up card below or Skip'
+            : spinning
+              ? 'Spinning the cylinder…'
+              : 'Spin & pull the trigger!'
+          : view.phase === 'POWERUP'
+            ? `${activePlayer.name} is deciding on a Power-Up…`
+            : spinning
+              ? `${activePlayer.name} is spinning the cylinder…`
+              : `${activePlayer.name} has the revolver…`,
+      }
+    : null;
 
   return (
     <>
-      <div className="phase-banner">
-        <div>
+      <div className={`phase-banner ${isHumanTurn ? 'your-turn-banner' : ''}`}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           <strong className="font-display" style={{ fontSize: '1.05rem' }}>
             ROUND {view.round}
           </strong>
-          <span style={{ margin: '0 10px', color: 'var(--muted)' }}>|</span>
+          {risingTensionActive && (
+            <span className="mini-badge crimson" title="Bloodless rounds automatically add +1 live bullet">
+              ☠ RISING TENSION
+            </span>
+          )}
+          <span style={{ color: 'var(--muted)' }}>|</span>
           <span style={{ color: 'var(--brass)', fontWeight: 700, fontSize: '0.88rem' }}>{phaseTitle}</span>
         </div>
-        <div style={{ fontSize: '0.9rem' }}>
+        <div className="phase-turn-indicator">
           {activePlayer ? (
-            <>
-              Turn: <strong>{activePlayer.name}</strong>
-              {waitingOnBot && <span style={{ color: 'var(--muted)' }}> (thinking…)</span>}
-            </>
+            isHumanTurn ? (
+              <span className="turn-chip mine">⚡ YOUR TURN — ACT NOW</span>
+            ) : (
+              <span className="turn-chip other">
+                <span className="turn-pulse-dot" />
+                Turn: <strong>{activePlayer.name}</strong>
+                {waitingOnBot && <span style={{ color: 'var(--muted)' }}> (thinking…)</span>}
+              </span>
+            )
           ) : (
             'Resolving…'
           )}
@@ -107,7 +139,7 @@ export function GameTable({
           {arenaBurst === 'death-wish' && <div className="death-wish-shockwave" aria-hidden="true" />}
 
           {/* Player seats */}
-          <div className="seats-grid">
+          <div className={`seats-grid ${view.activePlayerId ? 'has-active-turn' : ''}`}>
             {view.players.map((p) => {
               const isActive = p.id === view.activePlayerId;
               const isViewer = p.id === view.viewerId;
@@ -135,13 +167,20 @@ export function GameTable({
                     'seat-card',
                     'seat-card-comic',
                     `pose-${pose}`,
-                    isActive ? 'active' : '',
+                    isActive ? 'active' : 'inactive-turn',
+                    isActive && isViewer ? 'active-self' : '',
                     showDW ? 'death-wish' : '',
                     !p.alive ? 'dead' : '',
                   ]
                     .filter(Boolean)
                     .join(' ')}
                 >
+                  {/* Overhead Active-Turn Ribbon */}
+                  {isActive && p.alive && (
+                    <div className={`seat-turn-ribbon ${isViewer ? 'self' : 'opponent'}`}>
+                      {isViewer ? '⚡ YOUR TURN' : '▶ ACTING NOW'}
+                    </div>
+                  )}
                   {/* Floating damage / status popups */}
                   {seatPopups.length > 0 && (
                     <div className="seat-popups" aria-live="polite">
@@ -223,10 +262,11 @@ export function GameTable({
             spinning={spinning}
             flashBang={flashBang}
             callout={callout}
+            turnActor={turnActor}
           />
 
           {/* Player action dock */}
-          <div className="dock">
+          <div className={`dock ${isHumanTurn ? 'your-turn-dock' : ''}`}>
             <div className="dock-header">
               <div>
                 <strong>{viewer ? `${viewer.name}'s Secret Deck` : 'Spectating'}</strong>

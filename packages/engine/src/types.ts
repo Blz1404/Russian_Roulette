@@ -26,6 +26,8 @@ export interface Ruleset {
   deathWishPenalty: number;
   /** Every alive player receives a random power-up at the start of every Nth round. */
   powerUpInterval: number;
+  /** Starting from this round (e.g. 13), any bloodless round automatically adds +1 live bullet (null = off). */
+  risingTensionStartRound: number | null;
   inventoryCap: number;
   /** Integer weights for random power-up grants. */
   powerUpWeights: Record<PowerUpId, number>;
@@ -129,6 +131,8 @@ export type GameEventBody =
   | { type: 'PLAYER_LEFT'; playerId: string }
   | { type: 'PLAYER_ELIMINATED'; playerId: string; round: number }
   | { type: 'ROUND_ENDED'; round: number }
+  | { type: 'RISING_TENSION_STARTED'; round: number }
+  | { type: 'TENSION_BULLET_ADDED'; round: number; liveBullets: number }
   | { type: 'GAME_OVER'; outcome: Outcome };
 
 /** `visibleTo` set => private event, only sent to that player. */

@@ -4,6 +4,12 @@ interface RevolverCylinderProps {
   spinning: boolean;
   flashBang: boolean;
   callout: { text: string; tone: 'danger' | 'safe' | 'neutral' } | null;
+  turnActor?: {
+    name: string;
+    avatarUrl: string | null;
+    isViewer: boolean;
+    prompt: string;
+  } | null;
 }
 
 export function RevolverCylinder({
@@ -12,6 +18,7 @@ export function RevolverCylinder({
   spinning,
   flashBang,
   callout,
+  turnActor,
 }: RevolverCylinderProps) {
   const odds = Math.round((liveBullets / chambers) * 100);
   const holes = Array.from({ length: chambers }, (_, i) => {
@@ -22,7 +29,21 @@ export function RevolverCylinder({
   });
 
   return (
-    <div className={`revolver-stage ${flashBang ? 'flash-bang' : ''}`}>
+    <div className={`revolver-stage ${flashBang ? 'flash-bang' : ''} ${turnActor?.isViewer ? 'viewer-turn-stage' : ''}`}>
+      {turnActor && (
+        <div className={`stage-turn-spotlight ${turnActor.isViewer ? 'mine' : 'other'}`}>
+          {turnActor.avatarUrl && (
+            <img src={turnActor.avatarUrl} alt="" className="stage-turn-avatar" />
+          )}
+          <div className="stage-turn-text">
+            <span className="stage-turn-tag">
+              {turnActor.isViewer ? '⚡ YOUR TURN' : `▶ ${turnActor.name.toUpperCase()}'S TURN`}
+            </span>
+            <span className="stage-turn-prompt">{turnActor.prompt}</span>
+          </div>
+        </div>
+      )}
+
       <svg
         viewBox="0 0 120 120"
         className={`cylinder-svg ${spinning ? 'spinning' : ''}`}

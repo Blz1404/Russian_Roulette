@@ -71,6 +71,7 @@ export const DEFAULT_RULESET: Readonly<Ruleset> = {
   deathWishBlastDamage: 1,
   deathWishPenalty: 2,
   powerUpInterval: 3,
+  risingTensionStartRound: 13,
   inventoryCap: 6,
   // LUCKY_DRAW has weight 0 so it never drops randomly — only Gambler starts with 1.
   powerUpWeights: { HEALTH_PACK: 1, ADD_BULLET: 1, DEATH_WISH: 1, LUCKY_DRAW: 0 },

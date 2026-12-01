@@ -321,6 +321,41 @@ describe('eliminations & game end', () => {
   });
 });
 
+describe('Rising Tension (Round 13+)', () => {
+  it('automatically adds +1 bullet after bloodless rounds starting at round 13, capped at 6/6', () => {
+    // Jump to round 12 shooting phase
+    let s = arrange(skipAll(startGame(['MEDIC', 'GAMBLER'])), (x) => (x.round = 12));
+    s = pull(s, [CLICK]).state;
+    const r12End = pull(s, [CLICK]); // round 12 ends -> round 13 starts (grants at r12? No, r13 % 3 != 0)
+    expect(r12End.events).toContainEqual({ type: 'RISING_TENSION_STARTED', round: 13 });
+    expect(r12End.state.liveBullets).toBe(1); // round 12 itself does not add a tension bullet
+
+    // Round 13 bloodless -> adds +1 bullet (1 -> 2)
+    s = skipAll(r12End.state);
+    s = pull(s, [CLICK]).state;
+    const r13End = pull(s, [CLICK]);
+    expect(r13End.events).toContainEqual({ type: 'TENSION_BULLET_ADDED', round: 13, liveBullets: 2 });
+    expect(r13End.state.liveBullets).toBe(2);
+
+    // A round with a BANG resets to 1 and does NOT add a tension bullet (round 15 also grants 2 power-ups)
+    s = skipAll(r13End.state);
+    const r14Bang = pull(s, [BANG, 0, 0]);
+    expect(types(r14Bang.events)).not.toContain('TENSION_BULLET_ADDED');
+    expect(r14Bang.state.liveBullets).toBe(1);
+
+    // Respects maxBullets cap when cylinder is already full on a bloodless round (Gunsmith skip)
+    let capped = arrange(startGame(['GUNSMITH', 'GUNSMITH'], { maxBullets: 3 }), (x) => {
+      x.round = 13;
+      x.liveBullets = 2;
+    });
+    capped = use(capped, 'ADD_BULLET').state; // 3/6 + skip
+    const rCap = act(capped, { type: 'SKIP_POWERUP', playerId: 'p1' });
+    const afterP1 = pull(rCap.state, [CLICK]); // p1 clicks safe -> round 13 ends bloodless at 3/3 maxBullets
+    expect(types(afterP1.events)).not.toContain('TENSION_BULLET_ADDED');
+    expect(afterP1.state.liveBullets).toBe(3);
+  });
+});
+
 describe('system actions', () => {
   it('TIMEOUT picks a random character, skips power-ups, and auto-pulls the trigger', () => {
     let s = createGame({ players: [{ id: 'p0', name: 'A' }, { id: 'p1', name: 'B' }] });

@@ -12,6 +12,18 @@ export function formatEvent(event: GameEvent, players: PlayerView[], id: number)
   switch (event.type) {
     case 'ROUND_STARTED':
       return { id, text: `— Round ${event.round} begins (${nameOf(event.starterId)} starts) —`, tone: 'muted' };
+    case 'RISING_TENSION_STARTED':
+      return {
+        id,
+        text: `☠ UNLUCKY ROUND ${event.round} — Rising Tension active! Bloodless rounds now load +1 live bullet.`,
+        tone: 'danger',
+      };
+    case 'TENSION_BULLET_ADDED':
+      return {
+        id,
+        text: `☠ Rising Tension: nobody was shot — the dealer slides +1 bullet into the cylinder (${event.liveBullets}/6)!`,
+        tone: 'danger',
+      };
     case 'POWERUPS_DISTRIBUTED':
       return { id, text: `Round ${event.round} supply drop: survivors receive a hidden power-up!`, tone: 'special' };
     case 'POWERUP_GRANTED':

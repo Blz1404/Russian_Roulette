@@ -219,6 +219,10 @@ function startRound(ctx: Ctx): void {
   }
   ctx.ev.push({ type: 'ROUND_STARTED', round: s.round, starterId: s.roundOrder[0]!, turnOrder: [...s.roundOrder] });
 
+  if (s.ruleset.risingTensionStartRound !== null && s.round === s.ruleset.risingTensionStartRound) {
+    ctx.ev.push({ type: 'RISING_TENSION_STARTED', round: s.round });
+  }
+
   if (s.round % s.ruleset.powerUpInterval === 0) {
     ctx.ev.push({ type: 'POWERUPS_DISTRIBUTED', round: s.round });
     for (const id of s.roundOrder) {
@@ -279,6 +283,8 @@ function finishTurn(ctx: Ctx): void {
 
 function endRound(ctx: Ctx): void {
   const { s } = ctx;
+  const anyShot = s.players.some((p) => p.shotThisRound);
+
   // Un-triggered Death Wishes backfire simultaneously.
   const backfired = s.players.filter((p) => p.alive && p.deathWishActive && !p.shotThisRound);
   for (const p of backfired) {
@@ -290,6 +296,18 @@ function endRound(ctx: Ctx): void {
   markEliminations(ctx);
   ctx.ev.push({ type: 'ROUND_ENDED', round: s.round });
   if (checkGameOver(ctx)) return;
+
+  // Rising Tension (from Round 13+): if nobody was shot this round, load +1 bullet automatically.
+  if (
+    !anyShot &&
+    s.ruleset.risingTensionStartRound !== null &&
+    s.round >= s.ruleset.risingTensionStartRound &&
+    s.liveBullets < s.ruleset.maxBullets
+  ) {
+    s.liveBullets += 1;
+    ctx.ev.push({ type: 'TENSION_BULLET_ADDED', round: s.round, liveBullets: s.liveBullets });
+  }
+
   startRound(ctx);
 }
 
