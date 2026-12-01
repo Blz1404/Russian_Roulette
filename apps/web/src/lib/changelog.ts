@@ -5,16 +5,16 @@ export interface PatchNote {
   highlights: string[];
 }
 
-export const GAME_VERSION = 'v1.2.0';
+export const GAME_VERSION = 'v1.2.1';
 
 export const PATCH_NOTES: readonly PatchNote[] = [
   {
-    version: 'v1.2.0',
+    version: 'v1.2.1',
     date: 'Dec 1, 2026',
-    title: 'Unlucky Round 13 & Turn Spotlight',
+    title: 'Featured Turn Stage & Rising Tension',
     highlights: [
+      'Featured Turn Showcase: Whoever is taking their turn now commands a large widescreen hero panel (with a 1.2s shot-reaction hold), while waiting players sit in a compact side roster.',
       'Rising Tension (Round 13+): Any bloodless round from Round 13 onward automatically loads +1 live bullet into the cylinder.',
-      'Active Turn Spotlight: Added glowing seat frames, overhead YOUR TURN / ACTING NOW ribbons, and a live actor indicator above the cylinder.',
       'Added version badge and in-game Update News log.',
     ],
   },

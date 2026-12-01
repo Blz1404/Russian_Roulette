@@ -21,6 +21,7 @@ export function useReactionDirector() {
   const [transientPoses, setTransientPoses] = useState<Record<string, TransientPose>>({});
   const [popups, setPopups] = useState<SeatPopup[]>([]);
   const [arenaBurst, setArenaBurst] = useState<ArenaBurst>('none');
+  const [spotlightHoldId, setSpotlightHoldId] = useState<string | null>(null);
 
   const seqRef = useRef(1);
   const timersRef = useRef<number[]>([]);
@@ -42,6 +43,7 @@ export function useReactionDirector() {
     setTransientPoses({});
     setPopups([]);
     setArenaBurst('none');
+    setSpotlightHoldId(null);
   }, []);
 
   const triggerEvents = useCallback((events: GameEvent[]) => {
@@ -50,6 +52,7 @@ export function useReactionDirector() {
     const nextPoses: Record<string, TransientPose> = {};
     const newPopups: SeatPopup[] = [];
     let burst: ArenaBurst = 'none';
+    let shotActorId: string | null = null;
 
     const pushPopup = (playerId: string, text: string, tone: SeatPopup['tone']) => {
       newPopups.push({ id: seqRef.current++, playerId, text, tone });
@@ -58,8 +61,10 @@ export function useReactionDirector() {
     for (const ev of events) {
       if (ev.type === 'CLICK') {
         nextPoses[ev.playerId] = 'relieved';
+        shotActorId = ev.playerId;
         pushPopup(ev.playerId, 'CLICK · SAFE', 'safe');
       } else if (ev.type === 'BANG') {
+        shotActorId = ev.playerId;
         if (ev.deathWish) {
           nextPoses[ev.playerId] = 'deathWish';
           pushPopup(ev.playerId, '☠ DEATH WISH!', 'special');
@@ -115,12 +120,21 @@ export function useReactionDirector() {
       setArenaBurst(burst);
       schedule(() => setArenaBurst('none'), 900);
     }
+
+    if (shotActorId) {
+      const held = shotActorId;
+      setSpotlightHoldId(held);
+      schedule(() => {
+        setSpotlightHoldId((cur) => (cur === held ? null : cur));
+      }, 1250);
+    }
   }, []);
 
   return {
     transientPoses,
     popups,
     arenaBurst,
+    spotlightHoldId,
     triggerEvents,
     resetReactions,
   };

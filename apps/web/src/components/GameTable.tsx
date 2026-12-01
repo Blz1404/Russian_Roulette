@@ -29,6 +29,7 @@ interface GameTableProps {
   transientPoses: Record<string, TransientPose>;
   popups: SeatPopup[];
   arenaBurst: ArenaBurst;
+  spotlightHoldId?: string | null;
   log: LogEntry[];
   onAction: (action: Action) => void;
 }
@@ -44,6 +45,7 @@ export function GameTable({
   transientPoses,
   popups,
   arenaBurst,
+  spotlightHoldId,
   log,
   onAction,
 }: GameTableProps) {
@@ -138,9 +140,16 @@ export function GameTable({
         <div className="arena">
           {arenaBurst === 'death-wish' && <div className="death-wish-shockwave" aria-hidden="true" />}
 
-          {/* Player seats */}
-          <div className={`seats-grid ${view.activePlayerId ? 'has-active-turn' : ''}`}>
-            {view.players.map((p) => {
+          {/* Featured Active Turn Showcase + Compact Waiting Roster */}
+          {(() => {
+            const spotlightId = spotlightHoldId ?? view.activePlayerId ?? view.players[0]?.id;
+            const featured =
+              view.players.find((p) => p.id === spotlightId) ??
+              activePlayer ??
+              view.players[0]!;
+            const waitingPlayers = view.players.filter((p) => p.id !== featured.id);
+
+            const renderSeat = (p: (typeof view.players)[number], isFeatured: boolean) => {
               const isActive = p.id === view.activePlayerId;
               const isViewer = p.id === view.viewerId;
               const showDW = Boolean(p.deathWishActive);
@@ -166,6 +175,7 @@ export function GameTable({
                   className={[
                     'seat-card',
                     'seat-card-comic',
+                    isFeatured ? 'featured-seat' : 'compact-waiting-seat',
                     `pose-${pose}`,
                     isActive ? 'active' : 'inactive-turn',
                     isActive && isViewer ? 'active-self' : '',
@@ -175,13 +185,16 @@ export function GameTable({
                     .filter(Boolean)
                     .join(' ')}
                 >
-                  {/* Overhead Active-Turn Ribbon */}
-                  {isActive && p.alive && (
-                    <div className={`seat-turn-ribbon ${isViewer ? 'self' : 'opponent'}`}>
-                      {isViewer ? '⚡ YOUR TURN' : '▶ ACTING NOW'}
+                  {isFeatured && (
+                    <div className={`seat-turn-ribbon ${isViewer && isActive ? 'self' : 'opponent'}`}>
+                      {!isActive
+                        ? `${p.name.toUpperCase()} — RESULT`
+                        : isViewer
+                          ? '⚡ YOUR TURN'
+                          : `▶ ${p.name.toUpperCase()}'S TURN`}
                     </div>
                   )}
-                  {/* Floating damage / status popups */}
+
                   {seatPopups.length > 0 && (
                     <div className="seat-popups" aria-live="polite">
                       {seatPopups.map((pop) => (
@@ -217,6 +230,7 @@ export function GameTable({
                       {!p.alive && <span className="pose-pill dead">OUT</span>}
                     </div>
                   )}
+
                   <div className="seat-info">
                     <div className="seat-top-line">
                       <div className="seat-name">
@@ -252,8 +266,20 @@ export function GameTable({
                   </div>
                 </div>
               );
-            })}
-          </div>
+            };
+
+            return (
+              <div className="stage-seats-split">
+                <div className="featured-seat-col">{renderSeat(featured, true)}</div>
+                <div className="waiting-seats-col">
+                  <div className="waiting-col-label">WAITING PLAYERS</div>
+                  <div className="waiting-seats-list">
+                    {waitingPlayers.map((wp) => renderSeat(wp, false))}
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Revolver center */}
           <RevolverCylinder

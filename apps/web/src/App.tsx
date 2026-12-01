@@ -64,7 +64,7 @@ export function App() {
   const [flashBang, setFlashBang] = useState(false);
   const [callout, setCallout] = useState<{ text: string; tone: 'danger' | 'safe' | 'neutral' } | null>(null);
   const [curtainFor, setCurtainFor] = useState<string | null>(null);
-  const { transientPoses, popups, arenaBurst, triggerEvents, resetReactions } =
+  const { transientPoses, popups, arenaBurst, spotlightHoldId, triggerEvents, resetReactions } =
     useReactionDirector();
 
   const logSeq = useRef(1);
@@ -602,6 +602,7 @@ export function App() {
             transientPoses={transientPoses}
             popups={popups}
             arenaBurst={arenaBurst}
+            spotlightHoldId={spotlightHoldId}
             log={log}
             onAction={dispatchAction}
           />
